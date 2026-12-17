@@ -1,0 +1,57 @@
+{
+  "kind": "segmentation",
+  "input_names": [
+    "T1",
+    "T1CE",
+    "T2",
+    "FLAIR"
+  ],
+  "reference": "T1",
+  "prompt": "prompts/brats-ped.txt",
+  "contract": {
+    "labels": {
+      "0": "Background",
+      "1": "NC: non-enhancing tumor, cystic components and necrosis",
+      "2": "ED: peritumoral edema",
+      "3": "ET: enhancing tumor"
+    },
+    "background_label": 0,
+    "dtype": "uint8",
+    "regions": {
+      "WT": [
+        1,
+        2,
+        3
+      ],
+      "TC": [
+        1,
+        3
+      ],
+      "ET": [
+        3
+      ]
+    }
+  },
+  "reasoning_effort": "high",
+  "reasoning_summary": "auto",
+  "limits": {
+    "max_iterations": 100,
+    "max_tool_calls": 100,
+    "max_total_tokens": 2000000,
+    "max_output_tokens": 32768,
+    "max_wall_seconds": 3600,
+    "api_timeout_seconds": 900,
+    "api_retries": 0,
+    "tool_timeout_seconds": 180,
+    "cpus": 2,
+    "memory_mb": 4096,
+    "pids": 64,
+    "max_file_mb": 128,
+    "max_workspace_mb": 1024,
+    "max_response_bytes": 1000000,
+    "full_visual_context": true,
+    "max_api_requests": 100,
+    "context_window_tokens": 1050000,
+    "context_input_tokens": 922000
+  }
+}

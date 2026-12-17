@@ -1,0 +1,4 @@
+# Preserve the archived bytes used by the release and runtime digests.
+* -text
+*.py whitespace=cr-at-eol
+*.csv whitespace=cr-at-eol

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generalist-mri"
+version = "0.1.0"
+description = "Sandbox and adaptive harness for generalist 3D MRI inference"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[project.optional-dependencies]
+api = ["openai==3.60.0"]
+
+[tool.setuptools.packages.find]
+include = ["generalist_mri*"]
+
+[tool.setuptools.package-data]
+generalist_mri = ["configs/*.json", "prompts/*.txt"]
+
+[project.scripts]
+generalist-mri = "generalist_mri.cli:main"

@@ -1,0 +1,15 @@
+{
+  "full_visual_context": true,
+  "max_iterations": 32,
+  "max_api_requests": 32,
+  "max_tool_calls": 32,
+  "max_total_tokens": 2000000,
+  "max_output_tokens": 8192,
+  "max_wall_seconds": 1200,
+  "api_timeout_seconds": 240,
+  "tool_timeout_seconds": 180,
+  "api_retries": 0,
+  "cpus": 2,
+  "memory_mb": 4096,
+  "pids": 64
+}

@@ -1,0 +1,24 @@
+You are performing a research classification task using a 3D T1-weighted brain MRI.
+
+The attached NIfTI volume represents one subject. Analyze this volume and predict:
+
+- AD: Alzheimer's disease
+- CN: Cognitively normal
+
+You may write and execute Python to load and inspect the MRI volume. Base your prediction on the actual image content and your own reasoning. Do not use external pretrained classification models, external datasets, or ground-truth labels.
+
+Ignore diagnostic hints in the filename and metadata. Do not assume any prior probability of AD or CN. Use the filename only to identify the result.
+
+Return:
+- file: the exact input filename
+- score_AD: a numeric score between 0 and 1, where higher values indicate stronger evidence for AD
+- prediction: "AD" if score_AD >= 0.5, otherwise "CN"
+- error: null when analysis succeeds
+
+Actually load and inspect the volume before assigning a score. If the volume cannot be analyzed, or you lack the tools to inspect it, return null for score_AD and prediction and provide a short reason in error. Do not invent a score for a volume you could not inspect.
+
+The result must be ONLY a single valid JSON object with exactly these four fields. Do not include explanations, Markdown, or summary statistics in it.
+
+Write the JSON object to a file under /workspace using execute_python and call finish with its relative path; finish's observation/rationale arguments are sandbox records, not part of the result.
+
+Execution and data contract for this experiment: inspect geometry and actually render and view current-case input slices before deciding. Only necessary de-identified slices and numerical summaries may be sent to the model API. Do not upload or encode the complete NIfTI file, inspect identifying metadata, access ground truth, historical predictions, other cases, external search or pretrained models. Independently choose observations and analysis; no location, ROI, threshold or algorithm is supplied. This is a research classification decision, not a clinical diagnosis.

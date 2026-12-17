@@ -1,0 +1,6 @@
+**
+!requirements.txt
+!generalist_mri/
+!generalist_mri/__init__.py
+!generalist_mri/imaging.py
+!generalist_mri/worker.py

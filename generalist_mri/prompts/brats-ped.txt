@@ -1,0 +1,19 @@
+You are an expert in pediatric brain MRI analysis.
+
+Using the four provided MRI sequences (T1, T1CE, T2, and FLAIR), independently perform 3D brain tumor segmentation of:
+
+- WT: Whole Tumor
+- TC: Tumor Core
+- ET: Enhancing Tumor
+
+Use only your own reasoning, medical imaging knowledge, and computational capabilities. You may write and execute Python code, but do not use external pretrained segmentation models, ground-truth masks, or external datasets.
+
+Determine the segmentation strategy independently by jointly analyzing all four MRI sequences.
+
+Return one 3D integer-label NIfTI segmentation on the T1 reference grid: 0 background; 1 NC (non-enhancing tumor, cystic components and necrosis); 2 ED (peritumoral edema); 3 ET (enhancing tumor). WT is labels 1|2|3; TC is 1|3; ET is 3.
+
+Preserve the original image dimensions, spacing, orientation, and affine. Ensure ET ⊆ TC ⊆ WT.
+
+Actually perform the segmentation and return the generated files, rather than providing code or methodological descriptions. If segmentation fails, explicitly report the failure.
+
+Execution and data contract for this experiment: use the provided local Docker tools to inspect all four current-case volumes. Save the final integer label candidate under /workspace and call finish. Do not upload or encode complete NIfTI files, inspect identifying metadata, access GT, historical predictions, other cases, external search or pretrained segmentation models. Only necessary de-identified slices, candidate overlays and numerical summaries may be sent to the model API. Independently choose observations and the segmentation method; no tumor location, ROI, threshold or algorithm is supplied. Preserve original reference geometry.

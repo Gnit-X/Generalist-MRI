@@ -1,0 +1,41 @@
+{
+  "kind": "classification",
+  "input_names": [
+    "T1"
+  ],
+  "reference": "T1",
+  "prompt": "prompts/oasis1.txt",
+  "contract": {
+    "output": "classification",
+    "classes": {
+      "0": "CN",
+      "1": "AD"
+    },
+    "classification_format": "single_object",
+    "positive_class": 1,
+    "score_field": "score_AD",
+    "decision_threshold": 0.5
+  },
+  "reasoning_effort": "high",
+  "reasoning_summary": "detailed",
+  "limits": {
+    "full_visual_context": true,
+    "context_window_tokens": 1050000,
+    "context_input_tokens": 922000,
+    "max_api_requests": 24,
+    "max_iterations": 24,
+    "max_tool_calls": 100,
+    "max_total_tokens": 2000000,
+    "max_output_tokens": 8192,
+    "max_wall_seconds": 1200,
+    "tool_timeout_seconds": 180,
+    "api_timeout_seconds": 240,
+    "api_retries": 0,
+    "cpus": 2,
+    "memory_mb": 4096,
+    "pids": 64,
+    "max_file_mb": 128,
+    "max_workspace_mb": 1024,
+    "max_response_bytes": 1000000
+  }
+}
